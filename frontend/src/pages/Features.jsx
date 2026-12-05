@@ -60,7 +60,7 @@ function Features() {
 
   return (
     <div className='max-w-7xl mx-auto px-4 py-16 text-center bg-linear-to-l from-green-200 to green-800'>
-        <h1 className='text-4xl font-extrabold text-slate-900 tracking-tight sm:text-5xl'>
+        <h1 className='text-4xl font-extrabold text-slate-800 dark:text-white tracking-tight sm:text-5xl'>
             Product Features
         </h1>
         <p className='mt-4 max-w-2xl mx-auto text-xl text-slate-500'>

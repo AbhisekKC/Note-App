@@ -15,7 +15,7 @@ router.post('/verify', verifyUser)
 
 router.post('/login', loginUser)
 
-router.post('/logout', isAuthenticated, logoutUser)
+router.post('/logout', logoutUser)
 
 router.post('/forgot-password', forgotPassword)
 

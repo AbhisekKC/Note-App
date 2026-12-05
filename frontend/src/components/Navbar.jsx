@@ -1,6 +1,6 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { BookA, BookOpen, LogOut, User, ShieldUser } from 'lucide-react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, NavLink } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
@@ -13,18 +13,15 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { UserContext } from '@/context/userContext'
-import { useContext } from 'react'
 import { toast } from 'sonner'
 import ModeToggle from '@/components/ModeToggle'
 import { userApi } from '@/api/axios'
-
 
 function Navbar() {
     const navigate = useNavigate()
     const context = useContext(UserContext)
     const user = context?.user || null
     const setUser = context?.setUser || (() => { })
-    const accessToken = localStorage.getItem('accessToken')
 
     const getUserInitials = () => {
         if (user?.username) {
@@ -33,14 +30,11 @@ function Navbar() {
         if (user?.email) {
             return user.email.charAt(0).toUpperCase();
         }
-
     }
 
     const logoutHandler = async () => {
         try {
-            const res = await userApi.post(`/logout`, {}, {
-                headers: { Authorization: `Bearer ${accessToken}` }
-            })
+            const res = await userApi.post(`/logout`, {}, {})
             if (res.data.success) {
                 setUser(null)
                 toast.success('Logged out successfully!!')
@@ -53,50 +47,68 @@ function Navbar() {
         }
     }
 
-    return (
-        <nav className='fixed top-0 left-0 w-full px-4 py-3  z-50 backdrop-blur-sm '>
-            
-            <div className="max-w-7xl mx-auto px-1 sm:px-4">
-                {/* Stacks vertically on mobile (flex-col), side-by-side on larger screens (sm:flex-row) */}
-                <div className="flex flex-col sm:flex-row  justify-between items-center gap-3 sm:gap-0 sm:h-12">
+    // Dynamic highlight styling for NavLink
+    const navLinkClasses = ({ isActive }) =>
+        `px-3 py-1.5 rounded-lg transition-all duration-200 flex items-center gap-1.5 ${
+            isActive
+                ? 'bg-green-100 text-green-700 font-semibold dark:bg-green-900/40 dark:text-green-400'
+                : 'text-slate-700 hover:text-green-600 hover:bg-slate-100/70 dark:text-slate-200 dark:hover:text-green-400 dark:hover:bg-slate-800/60'
+        }`
 
-                    {/* Top Row on Mobile: Logo Section */}
+    return (
+        <nav className='sticky top-0 left-0 w-full px-4 py-3 z-50 backdrop-blur-sm border-b border-slate-200/50 dark:border-slate-800/50'>
+            <div className="max-w-7xl mx-auto px-1 sm:px-4">
+                <div className="flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-0 sm:h-12">
+
+                    {/* Logo Section */}
                     <Link
-                        to="/to-notes"
+                        to="/"
                         className="flex gap-2 items-center hover:opacity-90 transition-opacity shrink-0"
                     >
-                        <BookOpen className="h-6 w-6 text-green-700" />
-                        <span className="font-bold text-xl text-slate-900">
-                            <span className="text-green-600">Notes</span>App
+                        <BookOpen className="h-6 w-6 text-green-700 dark:text-green-500" />
+                        <span className="font-bold text-xl text-slate-900 dark:text-white">
+                            <span className="text-green-600 dark:text-green-500">Notes</span>App
                         </span>
                     </Link>
-                     
-                    {/* Bottom Row on Mobile: Links + User/Auth Actions */}
+
+                    {/* Navigation Links */}
                     <div className="flex flex-wrap justify-center sm:justify-end items-center gap-4 sm:gap-6 w-full sm:w-auto">
-                        <ul className="flex items-center gap-4 sm:gap-5 text-sm text-slate-800 font-medium">
+                        <ul className="flex items-center gap-2 sm:gap-3 text-sm font-medium">
                             <li>
-                                <Link to="/" className="hover:text-green-600 transition-colors hover:underline">
+                                <NavLink to="/" end className={navLinkClasses}>
                                     🏚️ Home
-                                </Link>
+                                </NavLink>
                             </li>
+                            {/* Optional: Direct Notes link when logged in */}
+                            {user && (
+                                <li>
+                                    <NavLink to="/to-notes" className={navLinkClasses}>
+                                        📝 Notes
+                                    </NavLink>
+                                </li>
+                            )}
                             <li>
-                                <Link to="/features" className="hover:text-green-600 transition-colors hover:underline">
+                                <NavLink to="/features" className={navLinkClasses}>
                                     🪶 Features
-                                </Link>
+                                </NavLink>
                             </li>
                             <li>
-                                <Link to="/about" className="hover:text-green-600 transition-colors hover:underline">
+                                <NavLink to="/about" className={navLinkClasses}>
                                     ❓ About
-                                </Link>
+                                </NavLink>
                             </li>
-                            <li>
+                            
+                            <li className="ml-1">
                                 <ModeToggle />
                             </li>
                         </ul>
+                    </div>
 
+                    {/* User/Auth Actions */}
+                    <div className="flex items-center gap-4 sm:gap-6">
                         {user ? (
                             <DropdownMenu>
-                                <DropdownMenuTrigger className="relative h-9 w-9 sm:h-10 sm:w-10 rounded-full cursor-pointer focus:outline-none flex items-center justify-center hover:bg-slate-100 transition-colors select-none">
+                                <DropdownMenuTrigger className="relative h-9 w-9 sm:h-10 sm:w-10 rounded-full cursor-pointer focus:outline-none flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors select-none">
                                     <Avatar className="h-9 w-9 sm:h-10 sm:w-10 pointer-events-none">
                                         <AvatarImage src={user?.profilePicture} alt="Profile" />
                                         <AvatarFallback className="bg-green-600 text-white font-semibold text-sm uppercase">
@@ -138,7 +150,7 @@ function Navbar() {
 
                                     <DropdownMenuItem
                                         onClick={logoutHandler}
-                                        className="cursor-pointer text-rose-600 focus:text-rose-700 focus:bg-rose-50 gap-2"
+                                        className="cursor-pointer text-rose-600 focus:text-rose-700 focus:bg-rose-50 dark:focus:bg-rose-950/50 gap-2"
                                     >
                                         <LogOut className="h-4 w-4" />
                                         <span>Log Out</span>
@@ -147,27 +159,32 @@ function Navbar() {
                             </DropdownMenu>
                         ) : (
                             <div className="flex items-center gap-2 text-sm font-medium">
-                                <Link
+                                <NavLink
                                     to="/login"
-                                    className="text-slate-700 hover:text-green-600 px-2.5 py-1.5 rounded-lg transition-colors"
+                                    className={({ isActive }) =>
+                                        `px-3 py-1.5 rounded-lg transition-colors ${
+                                            isActive
+                                                ? 'bg-green-100 text-green-700 font-semibold dark:bg-green-900/40 dark:text-green-400'
+                                                : 'text-slate-700 hover:text-green-600 dark:text-slate-200 dark:hover:text-green-400'
+                                        }`
+                                    }
                                 >
                                     Log In
-                                </Link>
+                                </NavLink>
                                 <Link
                                     to="/signup"
-                                    className="bg-green-600 text-white hover:bg-green-500 px-3 py-1.5 rounded-lg transition-colors shadow-sm"
+                                    className="bg-green-600 text-white hover:bg-green-500 px-3 py-1.5 rounded-lg transition-colors"
                                 >
                                     Sign Up
                                 </Link>
                             </div>
                         )}
                     </div>
+
                 </div>
             </div>
-
-
         </nav>
     )
 }
 
-export default Navbar;
+export default Navbar

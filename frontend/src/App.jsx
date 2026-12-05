@@ -29,7 +29,7 @@ function App() {
         <Navbar />
         
         {/* FIX 2: Added shrink-0 to prevent layout collapse, and let flex-1 grow dynamically */}
-        <main className='flex-1 w-full flex flex-col shrink-0 pt-20'>
+        <main className='flex-1 w-full flex flex-col shrink-0 '>
           <Routes>
 
             {/* PROTECTED ROUTES: Only authenticated users can access these endpoints */}

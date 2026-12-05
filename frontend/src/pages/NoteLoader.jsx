@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import { BookA, BookOpenCheck, Loader2, ArrowLeft, Search, NotebookPen, Notebook } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import NoteAiAssistant from '@/components/NoteAiAssistant'
 import NoteSkeleton from '@/components/NoteSkeleton'
@@ -22,6 +22,7 @@ function NoteLoader() {
     const [noteModal, setNoteModal] = useState(false)
 
     const textAreaRef = useRef(null)
+    const navigate = useNavigate()
 
     // Fetch Notes on Load
     useEffect(() => {
@@ -31,15 +32,17 @@ function NoteLoader() {
     }, [])
 
     const fetchNotes = async () => {
-        //setIsLoading(true)
+    
         try {
             const res = await noteApi.get('/all')
             setNotes(res.data.notes || [])
         } catch (error) {
             console.log("Error Fetching notes:", error)
-        } finally {
-           // setTimeout(() => setIsLoading(false), 1000)
-        }
+            // If the error is due to authentication, redirect to login
+            if (error.response && error.response.status === 401) {
+                toast.error('Token expired. Please log in again.')
+                localStorage.clear()
+            navigate('/login')} }
     }
 
     // Submitting notes
