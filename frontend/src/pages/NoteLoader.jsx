@@ -32,7 +32,7 @@ function NoteLoader() {
     }, [])
 
     const fetchNotes = async () => {
-    
+
         try {
             const res = await noteApi.get('/all')
             setNotes(res.data.notes || [])
@@ -42,7 +42,9 @@ function NoteLoader() {
             if (error.response && error.response.status === 401) {
                 toast.error('Token expired. Please log in again.')
                 localStorage.clear()
-            navigate('/login')} }
+                navigate('/login')
+            }
+        }
     }
 
     // Submitting notes
@@ -157,29 +159,29 @@ function NoteLoader() {
             </div>
             {/* Form panel */}
             {noteModal &&
-                    <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4'>
-                    
+                <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4'>
+
                     <form
 
                         onSubmit={handleSubmit}
                         className='w-full  max-w-md bg-white p-4 rounded-xl border border-slate-200 flex flex-col gap-3 shadow-2xl'>
                         <div className='flex flex-row justify-between'>
                             <h2>
-                            {editingId ?
-                                <div className="font-semibold text-xl text-slate-800 flex items-center gap-2">Edit Note.</div> :
-                                <div className='font-semibold text-2xl flex items-center gap-2 text-slate-800'><BookOpenCheck /> Create Note.</div>
-                            }
-                            
+                                {editingId ?
+                                    <div className="font-semibold text-xl text-slate-800 flex items-center gap-2">Edit Note.</div> :
+                                    <div className='font-semibold text-2xl flex items-center gap-2 text-slate-800'><BookOpenCheck /> Create Note.</div>
+                                }
+
 
                             </h2>
                             <Button className='bg-rose-600 hover:bg-rose-700 text-white flex items-center gap-2'
 
                                 onClick={() => setNoteModal(false)}>
-                            
+
                                 Close <Notebook className='h-10 w-10' />
                             </Button>
-                        </div>    
-                        
+                        </div>
+
                         <Input
                             type='text'
                             placeholder='Title'
@@ -213,8 +215,8 @@ function NoteLoader() {
                         }
                     </form>
                 </div>
-                
-                
+
+
             }
 
 
@@ -270,20 +272,20 @@ function NoteLoader() {
                                 ([...filteredNotes]
                                     .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
                                     .map(n => (
-                                        <ScrollReveal key={n._id || n.id} className='bg-white border border-slate-200 rounded-xl p-4 pr-6 shadow-sm flex flex-col justify-between '>
-                                            <div>
+                                        <ScrollReveal key={n._id || n.id} className='min-w-0 bg-white border border-slate-200 rounded-xl p-4 pr-6 shadow-sm flex flex-col justify-between '>
+                                            <div className='min-w-0'>
                                                 {/* ✨ Updated Title (h2) */}
                                                 <h2 className='text-2xl font-bold text-slate-900 tracking-tight leading-snug line-clamp-2'>
                                                     {n.title}
                                                 </h2>
 
                                                 {/* ✨ Updated Content (p) */}
-                                                <p className=' text-slate-600 border rounded-lg border-indigo-100 border-l-4 border-l-green-500 leading-relaxed mt-3 p-3 whitespace-pre-wrap wrap-break-word'>
-                                                    <span className='block text-[15px] font-bold uppercase tracking-wider text-green-600 mb-1'>
+                                                <div className="min-w-0 max-h-100 overflow-y-auto text-slate-600 border rounded-lg border-indigo-100 border-l-4 border-l-green-500 leading-relaxed mt-3 p-3 ">
+                                                    <span className="block text-[15px] font-bold uppercase tracking-wider text-green-600 mb-1">
                                                         ✨ Your notes
                                                     </span>
-                                                    {n.content}
-                                                </p>
+                                                    <p className="whitespace-pre-wrap wrap-break-word">{n.content}</p>
+                                                </div>
                                                 {/* ✨ Styled AI Summary Callout Box */}
                                                 {n.summary && n.summary.trim() !== '' && (
                                                     <div className='mt-3 p-3  border border-indigo-100 border-l-4 border-l-indigo-500 rounded-lg'>
