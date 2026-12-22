@@ -143,7 +143,7 @@ function NoteLoader() {
 
 
     return (
-        <div className="bg-linear-to-l from-green-200 to-white min-h-screen w-full p-5 md:p-5 ">
+        <div className="bg-linear-to-l from-green-200 to-white min-h-screen w-full p-2  md:p-5 ">
             <div className='flex flex-row justify-between border-b border-green-200 py-4'>
                 <h1 className='text-2xl md:text-3xl  font-bold flex  items-center justify-center gap-4 p-2 '>
                     <BookA className='text-green-600  h-10 w-10 shrink-0' /> <span>Start taking Notes.....
@@ -164,7 +164,7 @@ function NoteLoader() {
                     <form
 
                         onSubmit={handleSubmit}
-                        className='w-full  max-w-md bg-white p-4 rounded-xl border border-slate-200 flex flex-col gap-3 shadow-2xl'>
+                        className='w-full max-w-4xl  bg-white p-4 rounded-xl border border-slate-200 flex flex-col gap-3 shadow-2xl'>
                         <div className='flex flex-row justify-between'>
                             <h2>
                                 {editingId ?
@@ -194,7 +194,7 @@ function NoteLoader() {
                             rows='6'
                             value={content}
                             onChange={(e) => setContent(e.target.value)}
-                            className="w-full h-64 min-h-64 p-3 text-sm border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500/20 resize-y bg-slate-50 shadow-inner"
+                            className="w-full h-full min-h-90 p-3 text-sm border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500/20 resize-y bg-slate-50 shadow-inner"
                             onKeyDown={handleKeyDown}
                         />
                         <Button
@@ -223,14 +223,14 @@ function NoteLoader() {
 
 
             {/* FIXED: Added main layout wrappers for better sidebar layout structuring */}
-            <div className='flex flex-col md:flex-row gap-6 max-w-none w-full items-start p-2'>
+            <div className='flex flex-col md:flex-row gap-6 max-w-none w-full items-start pt-2'>
 
                 {/* Grid Feed workspace */}
-                <div className="flex-1 w-full">
+                <div className="flex-1 w-full ">
                     <h1 className="text-xl font-bold mb-4 text-slate-700">Workspace with your notes: {notes.length}</h1>
 
                     {/* Search input field wrapper */}
-                    <div className='relative w-full md:w-xl flex items-center'>
+                    <div className='relative w-full  flex items-center'>
                         <Search className='absolute left-3 w-4 h-4 text-slate-400 pointer-events none' />
                         <Input
                             type='text'
@@ -253,7 +253,7 @@ function NoteLoader() {
                     </div>
 
                     {isLoading ? (
-                        <div className="flex justify-center p-12">
+                        <div className="flex justify-center ">
                             <NoteSkeleton />
                         </div>
                     ) : (
@@ -272,7 +272,7 @@ function NoteLoader() {
                                 ([...filteredNotes]
                                     .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
                                     .map(n => (
-                                        <ScrollReveal key={n._id || n.id} className='min-w-0 bg-white border border-slate-200 rounded-xl p-4 pr-6 shadow-sm flex flex-col justify-between '>
+                                        <ScrollReveal key={n._id || n.id} className='w-full sm:w-full lg:w-full xl:w-full bg-white border border-slate-200 rounded-xl p-4 pr-6 shadow-sm flex flex-col justify-between '>
                                             <div className='min-w-0'>
                                                 {/* ✨ Updated Title (h2) */}
                                                 <h2 className='text-2xl font-bold text-slate-900 tracking-tight leading-snug line-clamp-2'>

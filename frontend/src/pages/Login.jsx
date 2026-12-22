@@ -170,7 +170,7 @@ function Login() {
             </div>
 
             {/* DYNAMIC OFFICIAL GOOGLE INTERACTIVE POPUP BUTTON */}
-            <div className="w-full flex flex-col items-center justify-center overflow-hidden px-1 ">
+            <div className="w-full  flex flex-col items-center justify-center overflow-hidden px-1 ">
               <GoogleLogin
                 onSuccess={handleGoogleSuccess}
                 onError={handleGoogleError}
