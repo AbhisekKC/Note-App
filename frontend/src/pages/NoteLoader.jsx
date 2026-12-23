@@ -1,7 +1,7 @@
 import React from 'react'
 import { noteApi } from '@/api/axios'
 import { useState, useEffect, useRef } from 'react'
-import { BookA, BookOpenCheck, Loader2, ArrowLeft, Search, NotebookPen, Notebook } from 'lucide-react'
+import { BookA, BookOpenCheck, Loader2, ArrowLeft, Search, NotebookPen, Notebook, Eye } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Link, useNavigate } from 'react-router-dom'
@@ -331,7 +331,16 @@ function NoteLoader() {
                                                 </div>
                                                 {/* FIXED: Added edit and delete buttons with proper handlers and styling*/}
                                                 <div className='flex justify-end gap-2' >
+                                                    <Button title='Open note in a new tab'
+                                                            type="button" 
+                                                            className='bg-blue-50 text-blue-700 hover:bg-blue-100 shadow-none'>
+                                                                <Link to={`/note/${n._id || n.id}`} state={{ note: n }}>
+                                                                 <Eye className='h-4 w-4 mr-1' /> 
+                                                                </Link>
+                                                         
+                                                    </Button>
                                                     <Button
+                                                        title='Ask AI to summarize your note'
                                                         type="button"
                                                         onClick={() => { setIsModalOpen(true); setEditingId(n._id || n.id); setTitle(n.title); setContent(n.content); }}
                                                         className='bg-white text-slate-700 hover:bg-slate-200 shadow-none'>
@@ -340,6 +349,7 @@ function NoteLoader() {
                                                     </Button>
 
                                                     <Button
+                                                        title='Edit note in the modal'
                                                         type="button"
                                                         className='bg-green-50 text-green-700 hover:bg-green-100 shadow-none'
                                                         onClick={
@@ -354,6 +364,7 @@ function NoteLoader() {
                                                         Edit
                                                     </Button>
                                                     <Button
+                                                        title='Delete note permanently'
                                                         type="button"
                                                         className='bg-rose-50 text-rose-700 hover:bg-rose-100 shadow-none'
                                                         onClick={() => handleDelete(n)}>

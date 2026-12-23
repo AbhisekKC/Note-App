@@ -225,9 +225,9 @@ function Navbar() {
                                 ))}
                             </ul>
 
-                            {/* Show Login / Signup buttons inside drawer when logged out */}
-                            {!user && (
-                                <div className="flex flex-col gap-2 mt-6 pt-6 border-t border-border text-sm font-medium">
+                            {/* Show Login / Signup buttons inside drawer when logged out and also shows logout option when logged in */}
+                            {!user ? (
+                                <div className="flex flex-col gap-2 m-6 pt-6 border-t border-border text-sm font-medium">
                                     <Link
                                         to="/login"
                                         onClick={() => setOpen(false)}
@@ -242,6 +242,16 @@ function Navbar() {
                                     >
                                         Sign Up
                                     </Link>
+                                </div>
+                            ) : (
+                                <div className="flex flex-col gap-2 m-6 pt-6 border-t border-border text-sm font-medium">
+                                    <div
+                                        onClick={logoutHandler}
+                                        className="flex cursor-pointer text-rose-600 focus:text-rose-700 focus:bg-rose-50 dark:focus:bg-rose-950/50 gap-2"
+                                    >
+                                        <LogOut className="h-4 w-4" />
+                                        <span>Log Out</span>
+                                    </div>
                                 </div>
                             )}
                         </SheetContent>

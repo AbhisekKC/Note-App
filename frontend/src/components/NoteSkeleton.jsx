@@ -2,7 +2,7 @@ import React from 'react'
 
 function NoteSkeleton({ count = 6 }) {
     return (
-        <div className='grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-3 h-full w-full p-2'>
+        <div className='grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-2 xl:grid-cols-2 gap-3 h-full w-full p-2'>
             {Array.from({ length: count }).map((_, index) => (
                 <div key={index}
                     className='bg-white border border-slate-200 rounded-xl p-4 pr-6 shadow-sm flex flex-col justify-between animate-pulse'>
@@ -41,6 +41,7 @@ function NoteSkeleton({ count = 6 }) {
                         </div>
 
                         <div className='flex justify-end gap-2'>
+                            <div className='h-8 w-12  rounded-md'></div>
                             <div className='h-8 w-12  rounded-md'></div>
                             <div className='h-8 w-12  rounded-md'></div>
                             <div className='h-8 w-14  rounded-md'></div>

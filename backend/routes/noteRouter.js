@@ -1,5 +1,5 @@
 import express from 'express'
-import {createNote , getNotes , updateNote , deleteNote} from '../controller/noteController.js'
+import {createNote , getNotes, getNoteById , updateNote , deleteNote} from '../controller/noteController.js'
 import {isAuthenticated} from '../middlewares/isAuthenticated.js'
 
 const router = express.Router()
@@ -10,6 +10,7 @@ router.use(isAuthenticated);
 
 router.post('/create' , createNote);
 router.get('/all' , getNotes);
+router.get('/:id' , getNoteById);
 router.put('/update/:id' , updateNote);
 router.delete('/delete/:id', deleteNote);
 

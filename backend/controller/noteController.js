@@ -37,6 +37,20 @@ export const getNotes = async (req, res) =>{
 
 }
 
+//2.1 Get a single note by ID
+ export const getNoteById = async (req, res)=>{
+    try{
+        const {id} = req.params;
+        const note = await Note.findOne({_id:id, userId:req.userId});
+        if(!note){
+            return res.status(404).json({message:'Note not found or unauthorized', success:false})
+        }
+        return res.status(200).json({message:'Note found', success:true, note})
+
+    }catch(error){
+        return res.status(400).json({message:error.message, success:false})
+    }
+ }
 //3.Update an existing note
 
 export const updateNote = async ( req, res)=> {

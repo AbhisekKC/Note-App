@@ -18,6 +18,7 @@ import About from "./pages/About";
 import ScrollToTop from "./components/ScrollToTop";
 import NotFound from "./pages/NotFound";
 import AdminDashboard from "./pages/AdminDashboard";
+import NoteDetails from "./pages/NoteDetails";
 
 function App() {
   return (
@@ -37,6 +38,7 @@ function App() {
               <Route path='/to-notes' element={<NoteLoader />} />
               <Route path='/profile' element={<Profile/>}/>
               <Route path='/admin' element={<AdminDashboard/>} />
+              <Route path='/note/:id' element={<NoteDetails />} />
             </Route>
             {/* ADMIN ROUTES: Only admins can access these endpoints */}
             <Route element={<AdminRoute />}>
