@@ -7,11 +7,12 @@ import { UserProvider } from './context/userContext'
 import { GoogleOAuthProvider } from '@react-oauth/google'
 import { ThemeProvider } from './components/ThemeProvider'
 
+const id = import.meta.env.VITE_GOOGLE_CLIENT_ID
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ThemeProvider defaultTheme='light' storageKey='noteapp-ui-theme'>
-    <GoogleOAuthProvider clientId='1096613193556-u2namuri2v5n04qsioated61vuoh07p6.apps.googleusercontent.com'>
+    <GoogleOAuthProvider clientId={id}>
     <UserProvider>
     <App />
     <Toaster />

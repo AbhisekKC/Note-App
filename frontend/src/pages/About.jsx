@@ -22,9 +22,7 @@ const About = () => {
         <div className='flex flex-col items-center justify-center'>
           <img src='nodeJs.svg' alt='NodeJs' className='h-16 w-16 object-contain' />
           <h2 className='text-5xl text-lime-500'>N</h2>
-        </div>
-        
-        
+        </div> 
       </div>
       <ScrollReveal>
       <div className="bg-linear-to-l from-green-200 to-white m-3 p-8 border border-gray-200 rounded-xl shadow-sm">
